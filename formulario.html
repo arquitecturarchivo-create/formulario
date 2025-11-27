@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspección Vehículo - COSERVIPP</title>
+    <style>
+        :root {
+            --primary-color: #b71c1c; /* Rojo similar al logo */
+            --secondary-color: #2c3e50;
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --input-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Header con Logo */
+        .header {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            border-top: 8px solid var(--primary-color);
+            text-align: center;
+        }
+
+        .header img {
+            max-width: 250px;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            margin: 10px 0;
+            font-size: 24px;
+            color: var(--secondary-color);
+        }
+
+        .header p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+            text-align: justify;
+        }
+
+        /* Tarjetas de preguntas */
+        .card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 15px;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--primary-color);
+        }
+
+        /* Inputs modernos */
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background-color: var(--input-bg);
+            font-size: 14px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: #fff;
+        }
+
+        /* Radio Buttons estilizados */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .radio-option:hover {
+            background-color: #fafafa;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            accent-color: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        /* Grid System Mecanico */
+        .grid-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-size: 12px;
+            color: #555;
+        }
+
+        td:first-child {
+            text-align: left;
+            font-weight: 500;
+            width: 40%;
+        }
+
+        /* Botón de envío */
+        button[type="submit"] {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #8e1515;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <form name="submit-to-google-sheet" id="inspectionForm">
+        
+        <div class="header">
+            <h2 style="color: var(--primary-color); font-style: italic;">COSERVIPP</h2>
+            <h3 style="color: #555;">SEGURIDAD PRIVADA</h3>
+            <h1>INSPECCIÓN VEHÍCULO</h1>
+            <p>El conductor certifica que el vehículo se encuentra en condiciones óptimas para la labor asignada y se hace responsable del cumplimiento de las normas de tránsito.</p>
+        </div>
+
+        <div class="card">
+            <label class="required">Correo Electrónico</label>
+            <input type="email" name="Correo" placeholder="Tu correo electrónico" required>
+        </div>
+
+        <div class="card">
+            <label class="required">N° de Documento de Identificación</label>
+            <input type="text" name="Documento" required>
+        </div>
+
+        <div class="card">
+            <label class="required">Teléfono de contacto</label>
+            <input type="text" name="Telefono" required>
+        </div>
+
+        <div class="card">
+            <label class="required">Nombres y Apellidos de quien opera el vehículo</label>
+            <input type="text" name="Nombre" required>
+        </div>
+
+        <div class="card">
+            <label class="required">¿El vehículo es propiedad de la compañía?</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="PropiedadCompania" value="SI" required> SI
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="PropiedadCompania" value="NO"> NO
+                </label>
+            </div>
+        </div>
+
+        <div class="card">
+            <label class="required">Cargo</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="Cargo" value="ADMINISTRATIVO" required> ADMINISTRATIVO
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="Cargo" value="SUPERVISOR"> SUPERVISOR
+                </label>
+            </div>
+        </div>
+
+        <div class="card">
+            <label class="required">Planilla Mes</label>
+            <select name="Mes" required>
+                <option value="" disabled selected>Selecciona un mes</option>
+                <option value="ENERO">Enero</option>
+                <option value="FEBRERO">Febrero</option>
+                <option value="MARZO">Marzo</option>
+                <option value="ABRIL">Abril</option>
+                <option value="MAYO">Mayo</option>
+                <option value="JUNIO">Junio</option>
+                <option value="JULIO">Julio</option>
+                <option value="AGOSTO">Agosto</option>
+                <option value="SEPTIEMBRE">Septiembre</option>
+                <option value="OCTUBRE">Octubre</option>
+                <option value="NOVIEMBRE">Noviembre</option>
+                <option value="DICIEMBRE">Diciembre</option>
+            </select>
+        </div>
+
+        <div class="card">
+            <label class="required">Ciudad - Departamento</label>
+            <input type="text" name="Ciudad" required>
+        </div>
+
+        <div class="card">
+            <label class="required">Contrato donde presta el servicio</label>
+            <textarea name="Contrato" rows="2" required></textarea>
+        </div>
+
+        <div class="card">
+            <label class="required">Puesto</label>
+            <select name="Puesto" required>
+                <option value="" disabled selected>Selecciona puesto</option>
+                <option value="SDIS GRUPO 2">SDIS GRUPO 2</option>
+                <option value="SDIS GRUPO 5">SDIS GRUPO 5</option>
+                <option value="FISCALIA BOGOTA">FISCALIA BOGOTA</option>
+                <option value="CHEC">CHEC</option>
+                <option value="REGISTRADURIA">REGISTRADURIA</option>
+                <option value="COMPENSAR">COMPENSAR</option>
+                <option value="PETROLCO">PETROLCO</option>
+                <option value="OTRO">OTRO</option>
+            </select>
+        </div>
+
+        <div class="card">
+            <label class="required">Clase de Vehículo</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="ClaseVehiculo" value="MOTOCICLETA" id="radioMoto" required onclick="toggleCarFields()"> MOTOCICLETA
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="ClaseVehiculo" value="VEHICULO" id="radioCarro" onclick="toggleCarFields()"> VEHICULO (CARRO)
+                </label>
+            </div>
+        </div>
+
+        <div class="card">
+            <label class="required">Vehículo Subarrendado</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="Subarrendado" value="SI" required> SI
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="Subarrendado" value="NO"> NO
+                </label>
+            </div>
+        </div>
+
+        <div class="card">
+            <label class="required">Placa del Vehículo</label>
+            <input type="text" name="Placa" style="text-transform: uppercase;" required>
+        </div>
+
+        <div class="card">
+            <label class="required">Modelo</label>
+            <input type="text" name="Modelo" required>
+        </div>
+
+        <div class="card">
+            <label class="required">Cilindraje del Vehículo</label>
+            <input type="text" name="Cilindraje" required>
+        </div>
+
+        <div id="carFields" class="hidden">
+            <div class="header" style="background-color: #e3f2fd; border-top-color: #2196f3; margin-top: 20px;">
+                <h3 style="margin:0;">SOLO PARA VEHÍCULOS (CARRO)</h3>
+            </div>
+            
+            <div class="card">
+                <label>Kilometraje (SALIDA)</label>
+                <input type="number" name="KmSalida">
+            </div>
+            <div class="card">
+                <label>Kilometraje (ENTRADA)</label>
+                <input type="number" name="KmEntrada">
+            </div>
+        </div>
+
+        <div class="card">
+            <label class="required">SIST. MECÁNICO</label>
+            <p style="font-size:12px; color:#666; margin-bottom:15px;">C: Cumple | N/C: No Cumple | N/A: No Aplica</p>
+            
+            <div class="grid-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>C</th>
+                            <th>N/C</th>
+                            <th>N/A</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Kit de arrastre / Transmisión</td>
+                            <td><input type="radio" name="Mecanico_Kit" value="C"></td>
+                            <td><input type="radio" name="Mecanico_Kit" value="NC"></td>
+                            <td><input type="radio" name="Mecanico_Kit" value="NA"></td>
+                        </tr>
+                        <tr>
+                            <td>Freno(s) delantero(s)</td>
+                            <td><input type="radio" name="Mecanico_FrenoDel" value="C"></td>
+                            <td><input type="radio" name="Mecanico_FrenoDel" value="NC"></td>
+                            <td><input type="radio" name="Mecanico_FrenoDel" value="NA"></td>
+                        </tr>
+                        <tr>
+                            <td>Freno(s) trasero(s)</td>
+                            <td><input type="radio" name="Mecanico_FrenoTras" value="C"></td>
+                            <td><input type="radio" name="Mecanico_FrenoTras" value="NC"></td>
+                            <td><input type="radio" name="Mecanico_FrenoTras" value="NA"></td>
+                        </tr>
+                        <tr>
+                            <td>Labrado llanta(s) delantera</td>
+                            <td><input type="radio" name="Mecanico_LlantaDel" value="C"></td>
+                            <td><input type="radio" name="Mecanico_LlantaDel" value="NC"></td>
+                            <td><input type="radio" name="Mecanico_LlantaDel" value="NA"></td>
+                        </tr>
+                        <tr>
+                            <td>Labrado llanta(s) trasera</td>
+                            <td><input type="radio" name="Mecanico_LlantaTras" value="C"></td>
+                            <td><input type="radio" name="Mecanico_LlantaTras" value="NC"></td>
+                            <td><input type="radio" name="Mecanico_LlantaTras" value="NA"></td>
+                        </tr>
+                        <tr>
+                            <td>Embrague</td>
+                            <td><input type="radio" name="Mecanico_Embrague" value="C"></td>
+                            <td><input type="radio" name="Mecanico_Embrague" value="NC"></td>
+                            <td><input type="radio" name="Mecanico_Embrague" value="NA"></td>
+                        </tr>
+                        <tr>
+                            <td>Sistema de escape</td>
+                            <td><input type="radio" name="Mecanico_Escape" value="C"></td>
+                            <td><input type="radio" name="Mecanico_Escape" value="NC"></td>
+                            <td><input type="radio" name="Mecanico_Escape" value="NA"></td>
+                        </tr>
+                        <tr>
+                            <td>Chasis en general</td>
+                            <td><input type="radio" name="Mecanico_Chasis" value="C"></td>
+                            <td><input type="radio" name="Mecanico_Chasis" value="NC"></td>
+                            <td><input type="radio" name="Mecanico_Chasis" value="NA"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <button type="submit" id="submitBtn">ENVIAR INSPECCIÓN</button>
+    </form>
+</div>
+
+<script>
+    // URL DE TU SCRIPT DE GOOGLE (PEGA AQUÍ LA URL DEL PASO 1)
+    const scriptURL = 'AQUI_PEGA_TU_URL_DE_APPS_SCRIPT';
+    
+    const form = document.forms['submit-to-google-sheet'];
+    const btn = document.getElementById('submitBtn');
+
+    // Lógica para mostrar/ocultar campos de carro
+    function toggleCarFields() {
+        const isCar = document.getElementById('radioCarro').checked;
+        const carSection = document.getElementById('carFields');
+        
+        if (isCar) {
+            carSection.classList.remove('hidden');
+        } else {
+            carSection.classList.add('hidden');
+        }
+    }
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.innerHTML = "Enviando...";
+
+        fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+            .then(response => {
+                alert("¡Formulario enviado con éxito!");
+                btn.disabled = false;
+                btn.innerHTML = "ENVIAR INSPECCIÓN";
+                form.reset();
+                toggleCarFields(); // Resetear vista
+            })
+            .catch(error => {
+                alert("Error al enviar. Por favor verifica tu conexión.");
+                console.error('Error!', error.message);
+                btn.disabled = false;
+                btn.innerHTML = "ENVIAR INSPECCIÓN";
+            });
+    });
+</script>
+
+</body>
+</html>
